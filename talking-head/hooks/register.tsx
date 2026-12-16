@@ -1052,6 +1052,8 @@ out += `<g><path d="M0 0l1 0.8l1 -0.8" fill="none" stroke="#2a0c10" stroke-width
 // far dunes, the pyramids standing on them, then the nearer sand
 out += dune(DESERT_TOP, 0.6, 21, 0.4, '#c98660')
 for (const [cx, half, h, base] of PYRAMIDS) out += pyramid(cx, half, h, base)
+// the sphinx, lying guard at the far right, out on the same line as the pyramids
+out += `<g transform="translate(${SCENE_W - 19} ${(25.6 - 16 * 0.6).toFixed(2)})">${SPHINX}</g>`
 // a tall obelisk off to the left
 const ox = SCENE_W - 236
 out += rc(ox - 0.7, 12, 1.4, 13, '#e6a46c') + rc(ox, 12, 0.7, 13, '#9a5638') + rc(ox - 0.7, 11, 1.4, 1, '#ffd640')
@@ -1060,8 +1062,7 @@ return out
 // the near sand, the river, palms, a boat and a camel caravan, in front of the great pyramid
 function desertFront(): string {
 let out = dune(25.4, 0.5, 17, 2.1, '#dc9a68')
-// the sphinx, lying guard at the far right
-out += `<g transform="translate(${SCENE_W - 19} ${(27.4 - 16 * 0.6).toFixed(2)})">${SPHINX}</g>`
+
 // the green bank, palms and the river Nile with sunlight glinting on it
 out += rc(0, 27.4, SCENE_W, 0.9, '#5e6a30') + rc(0, 28.2, SCENE_W, SCENE_H - 28.2, '#33488c') + rc(0, 28.2, SCENE_W, 0.5, '#50609e')
 for (let i = 0; i < 16; i++) {
