@@ -390,11 +390,12 @@ return `<g fill="${color}" opacity="0.85">${body}<animateTransform attributeName
 // a small jagged range off to the left of the mountain: two hazy layers of sharp peaks standing
 // on the bottom line, snow on the tallest, rising out of the horizon at its far end
 const range = (x0: number, x1: number, lo: number, hi: number, gap: number, color: string, snowAbove: number) => {
-const peaks: [number, number][] = []
-for (let x = x0 + rnd(0, gap); x < x1; x += rnd(gap * 0.7, gap * 1.3)) peaks.push([x, rnd(lo, hi)])
+// peaks of mixed heights and slopes, some close together, some far apart
+const peaks: [number, number, number][] = []
+for (let x = x0 + rnd(0, gap); x < x1; x += rnd(gap * 0.5, gap * 1.6)) peaks.push([x, lo + (hi - lo) * Math.random() ** 1.6, rnd(0.4, 0.85)])
 const height = (x: number) => {
 const t = Math.min(1, (x - x0) / 26), fade = t * t * (3 - 2 * t)
-return Math.max(0, ...peaks.map(([px, ph]) => ph - Math.abs(x - px) * rnd(0.5, 0.62))) * fade
+return Math.max(0, ...peaks.map(([px, ph, sl]) => ph - Math.abs(x - px) * sl)) * fade
 }
 let d = `M${x0} ${SCENE_H}`, snow = ''
 for (let x = x0; x < x1; x++) {
@@ -404,8 +405,8 @@ if (hgt > snowAbove) snow += `M${x} ${(SCENE_H - hgt).toFixed(1)}h1v${Math.min(1
 }
 return `<path d="${d}V${SCENE_H}z" fill="${color}"/>` + (snow ? `<path d="${snow}" fill="#f4f8ff"/>` : '')
 }
-out += range(mx - 112, mx + 40, 6, 8.4, 14, '#bccfe6', 7.4)
-out += range(mx - 82, mx + 40, 5, 6.6, 12, '#a6bfdc', 6.1)
+out += range(mx - 112, mx + 40, 2.5, 7.2, 12, '#c6d8ec', 5.9)
+out += range(mx - 82, mx + 40, 2, 5.2, 10, '#b2c9e3', 4.5)
 const shapes = [[4, 9, 13], [6, 10], [3, 8, 12], [5, 9]]
 for (let i = 0; i < 7; i++) out += cloud(shapes[i % shapes.length] ?? [6, 10], SCENE_HAZE_Y - 3 + Math.floor(Math.random() * 2), '#ffffff', 300 + Math.random() * 260)
 for (let i = 0; i < 4; i++) out += cloud([6, 10], my + 6 + Math.floor(Math.random() * 4), '#f4f9ff', 200 + Math.random() * 160)
