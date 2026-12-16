@@ -892,7 +892,7 @@ fly: EMPTY_FLY,
 })
 // ---------- the Pharaoh: a pixel king of the Nile, over a desert of pyramids ----------
 const PHARAOH_SAY = [
-'by Ra, an answer approaches!',
+'by royal decree, an answer approaches!',
 'this bug is in de-Nile',
 'pyramid scheme, fully approved',
 'I sphinx I have it…',
@@ -908,14 +908,14 @@ const PHARAOH_SAY = [
 'let it be decreed… answer incoming!',
 'the sands of time are on our side',
 'built to last a few thousand years',
-'sun disc at full power!',
+'the sun is high, the answer is nigh!',
 'haul that block, make it shine!',
 ]
 const PHARAOH_IDLE = ['*adjusts headdress*', '*polishes the crook*', '*admires the pyramids*', 'speak, and it shall be built', '*counts the camels*']
-const PHARAOH_TAPE = ['#1d3a9a', '#a86e00', '#0f6e66', '#1d3a9a']
+const PHARAOH_TAPE = ['#ffd640', '#7fffe8', '#ffffff', '#ffd640']
 
 const PPAL: Record<string, string> = {
-k: '#1c1626', s: '#c68a5c', S: '#a06a42', K: '#3a2416', b: '#2449a8', g: '#f2c230', Y: '#ffe680', r: '#c8302a', t: '#2fb6a8', w: '#ffffff',
+k: '#1c1626', s: '#c68a5c', S: '#a06a42', K: '#3a2416', B: '#7a4a28', G: '#c8951a', b: '#2449a8', g: '#f2c230', Y: '#ffe680', r: '#c8302a', t: '#2fb6a8', w: '#ffffff',
 }
 const P_BASE = [
 '................',
@@ -931,9 +931,9 @@ const P_BASE = [
 'kbbksssSSssskbbk',
 'kggksssssssskggk',
 'kbbksskkkksskbbk',
-'kggkksgbgbskkggk',
-'.kbtgrtgbtrgtbk.',
-'ktgrtgrbgrgtrgtk',
+'kggkksBBBBskkggk',
+'kssGgggBBgggGssk',
+'ksGgtYgtgtYgtGsk',
 ]
 const P_BLINK = 'kggksSSssSSskggk'
 const P_TALK = ['kbbksskrrksskbbk', 'kbbkskrrrrkskbbk', 'kbbksskkkksskbbk']
@@ -973,7 +973,7 @@ const PHARAOH_BAND_SVG = { idle: pharaohSvg(false, true), talking: pharaohSvg(tr
 
 // the desert: a hot blue sky, a blazing sun, dunes, three pyramids, palms along the Nile
 const DPAL: Record<string, string> = {
-c: '#b07a44', C: '#8a5a30', w: '#f4efe2', W: '#d8d0bc', n: '#7a4a26', N: '#5a3418', g: '#3f7a32', G: '#2c5a24', t: '#7a5a32', s: '#c68a5c', y: '#ffd640', k: '#1c1626', h: '#d9b47a', H: '#b8935a',
+c: '#b07a44', C: '#8a5a30', w: '#f4efe2', W: '#d8d0bc', n: '#7a4a26', N: '#5a3418', g: '#2e4a24', G: '#1e3418', t: '#4a3020', s: '#c68a5c', y: '#ffd640', k: '#1c1626', h: '#d9b47a', H: '#b8935a',
 }
 const CAMEL = [
 ['.cc.........', 'ccC...cc....', '.c...cccc...', '.cccccccccc.', '..cccccccc..', '..c.c...c.c.', '..c.c...c.c.'],
@@ -995,14 +995,14 @@ for (let k = 0; k < h; k++) {
 const w = +(half * (1 - k / h)).toFixed(2), y = base - 1 - k
 if (w < 0.4) break
 const cap = k >= h - 2
-out += rc(cx - w, y, w, 1, cap ? '#ffd640' : k % 2 ? '#e8bf74' : '#e0b468') + rc(cx, y, w, 1, cap ? '#d9a820' : k % 2 ? '#b07e44' : '#a5743d')
+out += rc(cx - w, y, w, 1, cap ? '#ffd640' : k % 2 ? '#e6a46c' : '#dc9a62') + rc(cx, y, w, 1, cap ? '#d9a820' : k % 2 ? '#9a5638' : '#8e4e32')
 }
 return out
 }
 function desertBase(): string {
 const top = SCENE_H - 27
-const stops: [number, number[]][] = [[0, [36, 84, 176]], [0.45, [74, 140, 214]], [0.8, [150, 196, 228]], [1, [244, 220, 168]]]
-let out = rc(0, 0, SCENE_W, SCENE_H, '#f4dca8')
+const stops: [number, number[]][] = [[0, [58, 8, 16]], [0.4, [120, 22, 28]], [0.75, [184, 58, 40]], [1, [232, 122, 72]]]
+let out = rc(0, 0, SCENE_W, SCENE_H, '#e2a070')
 for (let y = 0; y < DESERT_TOP; y += 0.5) {
 const t = y / DESERT_TOP, i = Math.max(1, stops.findIndex(([at]) => at >= t)), [a0, c0] = stops[i - 1]!, [a1, c1] = stops[i]!
 const f = (t - a0) / (a1 - a0)
@@ -1010,30 +1010,36 @@ out += rc(0, y, SCENE_W, 0.55, '#' + c0.map((v, k) => Math.round(v + ((c1[k] ?? 
 }
 // the sun, high and blazing, with a soft halo
 const sx = SCENE_W - 172, sy = top + 5
-out += `<defs><radialGradient id="sun"><stop offset="0" stop-color="#fff8dc" stop-opacity="0.9"/><stop offset="0.4" stop-color="#ffe9a0" stop-opacity="0.35"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient></defs>` +
-`<g shape-rendering="geometricPrecision"><circle cx="${sx}" cy="${sy}" r="9" fill="url(#sun)">${an('r', '8.5;9.5;8.5', 5)}</circle><circle cx="${sx}" cy="${sy}" r="2.8" fill="#fffbe8"/></g>`
+out += `<defs><radialGradient id="sun"><stop offset="0" stop-color="#ffd0a0" stop-opacity="0.8"/><stop offset="0.4" stop-color="#ff7a48" stop-opacity="0.3"/><stop offset="1" stop-color="#ff5a30" stop-opacity="0"/></radialGradient></defs>` +
+`<g shape-rendering="geometricPrecision"><circle cx="${sx}" cy="${sy}" r="9" fill="url(#sun)">${an('r', '8.5;9.5;8.5', 5)}</circle><circle cx="${sx}" cy="${sy}" r="2.8" fill="#ffe2c0" opacity="0.92"/></g>`
+// drifting bands of red haze
+for (let i = 0; i < 9; i++) {
+const d = rnd(140, 260), y = rnd(top + 1, DESERT_TOP + 1)
+out += `<g shape-rendering="geometricPrecision" opacity="${rnd(0.12, 0.25).toFixed(2)}"><ellipse cx="0" cy="${y.toFixed(1)}" rx="${rnd(30, 70).toFixed(0)}" ry="${rnd(1.2, 2.6).toFixed(1)}" fill="${pickOf(['#ff8a60', '#ffb080', '#d04030'])}"/>` +
+mv(`-80 0;${SCENE_W + 80} 0`, d.toFixed(0), ` begin="-${rnd(0, d).toFixed(0)}s"`) + '</g>'
+}
 // a few birds wheeling over the river
 for (let i = 0; i < 4; i++) {
 const d = rnd(70, 120)
-out += `<g><path d="M0 0l1 0.8l1 -0.8" fill="none" stroke="#3a3040" stroke-width="0.35"/>${mv(`-10 ${rnd(top + 2, top + 10).toFixed(1)};${SCENE_W + 10} ${rnd(top + 2, top + 10).toFixed(1)}`, d.toFixed(0), ` begin="-${rnd(0, d).toFixed(0)}s"`)}` +
+out += `<g><path d="M0 0l1 0.8l1 -0.8" fill="none" stroke="#2a0c10" stroke-width="0.35"/>${mv(`-10 ${rnd(top + 2, top + 10).toFixed(1)};${SCENE_W + 10} ${rnd(top + 2, top + 10).toFixed(1)}`, d.toFixed(0), ` begin="-${rnd(0, d).toFixed(0)}s"`)}` +
 `<animateTransform attributeName="transform" type="scale" values="1 1;1 -0.4;1 1" dur="${rnd(0.5, 0.8).toFixed(2)}s" additive="sum" repeatCount="indefinite"/></g>`
 }
 // far dunes, the pyramids standing on them, then the nearer sand
-out += dune(DESERT_TOP, 0.6, 21, 0.4, '#e2b878')
+out += dune(DESERT_TOP, 0.6, 21, 0.4, '#c98660')
 for (const [cx, half, h, base] of PYRAMIDS) out += pyramid(cx, half, h, base)
 // a tall obelisk off to the left
 const ox = SCENE_W - 236
-out += rc(ox - 0.7, 12, 1.4, 13, '#e8c48a') + rc(ox, 12, 0.7, 13, '#c49a5e') + rc(ox - 0.7, 11, 1.4, 1, '#ffd640')
-out += dune(25.4, 0.5, 17, 2.1, '#edc985')
+out += rc(ox - 0.7, 12, 1.4, 13, '#e6a46c') + rc(ox, 12, 0.7, 13, '#9a5638') + rc(ox - 0.7, 11, 1.4, 1, '#ffd640')
+out += dune(25.4, 0.5, 17, 2.1, '#dc9a68')
 // the green bank, palms and the river Nile with sunlight glinting on it
-out += rc(0, 27.4, SCENE_W, 0.9, '#7aa04a') + rc(0, 28.2, SCENE_W, SCENE_H - 28.2, '#2f6fb0') + rc(0, 28.2, SCENE_W, 0.5, '#4a8ac6')
+out += rc(0, 27.4, SCENE_W, 0.9, '#5e6a30') + rc(0, 28.2, SCENE_W, SCENE_H - 28.2, '#4a2a48') + rc(0, 28.2, SCENE_W, 0.5, '#7a3a48')
 for (let i = 0; i < 16; i++) {
 const x = SCENE_W - rnd(0, 520)
 out += `<g transform="translate(${x.toFixed(1)} 23.6)">${PALM}</g>`
 }
 for (let i = 0; i < 70; i++) {
 const x = rnd(0, SCENE_W), y = rnd(29, SCENE_H - 0.5), d = rnd(1.5, 4)
-out += `<rect x="${x.toFixed(1)}" y="${snap(y)}" width="${rnd(1, 3).toFixed(1)}" height="${PX.toFixed(4)}" fill="#cfe6ff" opacity="0">${an('opacity', '0;0.8;0', d.toFixed(2), ` begin="-${rnd(0, d).toFixed(2)}s"`)}</rect>`
+out += `<rect x="${x.toFixed(1)}" y="${snap(y)}" width="${rnd(1, 3).toFixed(1)}" height="${PX.toFixed(4)}" fill="#ffa070" opacity="0">${an('opacity', '0;0.8;0', d.toFixed(2), ` begin="-${rnd(0, d).toFixed(2)}s"`)}</rect>`
 }
 // a felucca drifting downstream
 const bd = 150
@@ -1066,7 +1072,7 @@ const sx = SCENE_W - 172, sy = SCENE_H - 27 + 5
 let rays = ''
 for (let i = 0; i < 16; i++) {
 const a = (i * 360) / 16, L = i % 2 ? 7 : 11
-rays += `<line x1="0" y1="-4" x2="0" y2="${-4 - L}" stroke="#ffe680" stroke-width="${i % 2 ? 0.4 : 0.6}" stroke-linecap="round" opacity="0.7" transform="rotate(${a})"/>`
+rays += `<line x1="0" y1="-4" x2="0" y2="${-4 - L}" stroke="#ffc080" stroke-width="${i % 2 ? 0.4 : 0.6}" stroke-linecap="round" opacity="0.7" transform="rotate(${a})"/>`
 }
 let out = `<g shape-rendering="geometricPrecision" transform="translate(${sx} ${sy})"><g>${rays}${rot('0;360', 40)}</g>${an('opacity', '0.6;1;0.6', 1.6)}</g>`
 // capstones flash
@@ -1105,7 +1111,7 @@ const PIXEL: Record<string, Pixel> = {
 merlin: { band: MERLIN_BAND_SVG, mini: MERLIN_SVG.talking, name: 'Merlin the pixel wizard', doing: 'his wand pouring out magic', scene, idleColor: '#3d4a7a', tape: ['#6a2bd6', '#d62b8a', '#1f5fd6', '#c96a00', '#6a2bd6'] },
 bob: { band: BOB_BAND_SVG, mini: BOB_SVG.talking, name: 'Bob the pixel foreman', doing: 'pointing and barking orders at his crew', scene: bobScene, idleColor: '#eef0f6', tape: ['#ffd21a', '#fff', '#b8bcc6', '#ffd21a'] },
 doug: { band: NOVA_BAND_SVG, mini: NOVA_SVG.talking, name: 'Captain Doug the pixel starship captain', doing: 'steering his ship as it jumps to warp', scene: novaScene, idleColor: '#c9d6ff', tape: NOVA_TAPE },
-pharaoh: { band: PHARAOH_BAND_SVG, mini: PHARAOH_SVG.talking, name: 'the Pharaoh, a pixel king of the Nile', doing: 'raising his crook as hieroglyphs rise over the pyramids', scene: pharaohScene, idleColor: '#1f2f66', tape: PHARAOH_TAPE },
+pharaoh: { band: PHARAOH_BAND_SVG, mini: PHARAOH_SVG.talking, name: 'the Pharaoh, a pixel king of the Nile', doing: 'raising his crook as hieroglyphs rise over the pyramids', scene: pharaohScene, idleColor: '#ffe2cc', tape: PHARAOH_TAPE },
 }
 const pixelScene = (p: Pixel, working: boolean): Scene => {
 if (working) return (p.work ??= p.scene(true))
@@ -1297,7 +1303,7 @@ const text = [
 'Commands the person can type: /head hides or shows him; /head <name> switches character (merlin, bob, doug, pharaoh, goof, robot, cat, alien, accountant, ghost, pirate, dog, frog, santa); /head merlin brings Merlin back.',
 'Bob (/head bob) is a hard-hat foreman over a busy street and a sandy lot; while you work he barks orders and his crew builds.',
 'Captain Doug (/head doug) is a swaggering, smirking starship captain in an orange tunic who talks in dramatic pauses; his scene is a chase cam just behind his ship, flying toward a far ringed planet with stars drifting past; while you work it jumps to warp, stars streaking out from the vanishing point, escort fighters weaving and firing, and he swings a steering wheel back and forth and calls orders without the smirk.',
-'The Pharaoh (/head pharaoh; /head pharoah also works) is a pixel king of the Nile in a blue-and-gold striped headdress with a golden cobra, kohl-lined eyes, a braided beard and a jeweled collar, holding a blue-and-gold crook; his scene is a hot desert with a blazing sun, three pyramids and an obelisk, a camel caravan, palms along the Nile and a felucca sailing by; while you work he raises and rocks his crook, golden sparks fly off it, the sun throws sweeping rays, the capstones flash, gold hieroglyphs rise over the sand and work gangs haul stone blocks toward the great pyramid, and he talks in Egyptian puns.',
+'The Pharaoh (/head pharaoh; /head pharoah also works) is a pixel king of the Nile in a blue-and-gold striped headdress with a golden cobra, kohl-lined eyes and a goatee, bare shoulders under a broad gold collar, holding a blue-and-gold crook; his scene is a desert under a deep red haze with a glowing sun, three pyramids and an obelisk, a camel caravan, palms along the Nile and a felucca sailing by; while you work he raises and rocks his crook, golden sparks fly off it, the sun throws sweeping rays, the capstones flash, gold hieroglyphs rise over the sand and work gangs haul stone blocks toward the great pyramid, and he talks in Egyptian puns (never ones that name gods).',
 'This exact version is the person\'s chosen default ("super save"). Do not change him unless the person asks. The mod lives in the person\'s public GitHub repo michaelcbenayei/talking-head: talking-head/ is the source and talking-head.txz the packed copy. The setup script of the person\'s Default cloud environment downloads talking-head.txz from raw.githubusercontent.com in every new cloud session, unpacks it into ~/.claude/skills/talking-head and keeps a copy at ~/.claude/merlin-default.txz. If he is missing or broken, restore that copy with: tar xJf ~/.claude/merlin-default.txz -C ~/.claude/skills. To change him for future sessions, edit the mod, rebuild talking-head.txz, and push both to the repo\'s main branch (attach it with add_repo first); the setup script does not need to change. He does not appear in sessions run on the person\'s own computer.',
 ].join('\n\n')
 return { sections: [...r.sections.filter(x => x.id !== 'talking-head:merlin'), { id: 'talking-head:merlin', text, scope: 'session' }] }
