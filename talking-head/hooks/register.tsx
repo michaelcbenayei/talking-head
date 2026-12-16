@@ -1178,15 +1178,15 @@ return out
 }
 // as he speaks, hieroglyphs stream out from him, each one sparkling through jewel colours
 const GLYPH_COLORS = ['#ffd640', '#2fd6c8', '#ff7ab8', '#ffffff', '#7fa8ff', '#9dff8a']
-const crookSparks = () => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${FLY_W} ${FLY_H}" shape-rendering="crispEdges">` + Array.from({ length: 14 }, (_, i) => {
-const d = rnd(2.6, 4), b = ` begin="${(i * 0.32).toFixed(2)}s"`, y0 = rnd(3, 6), y1 = rnd(0.5, 6.5)
-const cols = Array.from({ length: 5 }, () => pickOf(GLYPH_COLORS)).join(';')
-const glyph = i % 3 === 2
+const crookSparks = () => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${FLY_W} ${FLY_H}" shape-rendering="crispEdges">` + Array.from({ length: 6 }, (_, i) => {
+const d = rnd(3.2, 4.4), b = ` begin="${(i * 0.75).toFixed(2)}s"`, y0 = rnd(3, 6), y1 = rnd(1, 6)
+const c0 = pickOf(GLYPH_COLORS), cols = [c0, pickOf(GLYPH_COLORS), c0].join(';')
+const glyph = i % 3 === 5
 ? '<path d="M0 -0.7L0.7 0L0 0.7L-0.7 0z" fill="currentColor" shape-rendering="geometricPrecision"/>'
 : `<g transform="translate(-1.5 -1.8)">${pickOf(HIEROGLYPHS)}</g>`
 return `<g opacity="0" color="${pickOf(GLYPH_COLORS)}">${glyph}` +
-`<animate attributeName="color" values="${cols}" dur="${rnd(0.6, 1.2).toFixed(2)}s" calcMode="discrete" repeatCount="indefinite"/>` +
-mv(`1 ${y0.toFixed(1)};${rnd(45, 120).toFixed(0)} ${y1.toFixed(1)}`, d.toFixed(2), ` calcMode="spline" keySplines="0.2 0.6 0.4 1"${b}`) +
+`<animate attributeName="color" values="${cols}" dur="${rnd(2.4, 3.6).toFixed(2)}s" calcMode="discrete" repeatCount="indefinite"/>` +
+mv(`1 ${y0.toFixed(1)};${rnd(30, 60).toFixed(0)} ${y1.toFixed(1)}`, d.toFixed(2), ` calcMode="spline" keySplines="0.2 0.6 0.4 1"${b}`) +
 an('opacity', '1;1;0', d.toFixed(2), ` keyTimes="0;0.7;1"${b}`) + '</g>'
 }).join('') + '</svg>'
 const pharaohScene = (working: boolean): Scene => ({
@@ -1390,7 +1390,7 @@ const text = [
 'Commands the person can type: /head hides or shows him; /head <name> switches character (merlin, bob, doug, pharaoh, goof, robot, cat, alien, accountant, ghost, pirate, dog, frog, santa); /head merlin brings Merlin back.',
 'Bob (/head bob) is a hard-hat foreman over a busy street and a sandy lot; while you work he barks orders and his crew builds.',
 'Captain Doug (/head doug) is a swaggering, smirking starship captain in an orange tunic who talks in dramatic pauses; his scene is a chase cam just behind his ship, flying toward a far ringed planet with stars drifting past; while you work it jumps to warp, stars streaking out from the vanishing point, escort fighters weaving and firing, and he swings a steering wheel back and forth and calls orders without the smirk.',
-'The Pharaoh (/head pharaoh; /head pharoah also works) is a pixel king of the Nile in a blue-and-gold striped headdress with a golden cobra, kohl-lined eyes and a small black goatee just under his chin, bare shoulders under a broad gold collar, holding a blue-and-gold crook; his scene is a desert under a deep red haze with a glowing sun, small finished pyramids, a sandstone sphinx lying in profile at the far right, paws out front, an obelisk and a great pyramid still being built (an earth ramp up its side, its workers strolling slowly about on top, on the ramp and at its foot), a camel caravan, palms along a blue Nile and a felucca sailing by; while you work he raises and rocks his crook, hieroglyphs stream out from him into the air, sparkling through gold, turquoise, pink, blue, green and white, the sun throws sweeping rays, work gangs haul stone blocks to the ramp, carriers climb it, and the great pyramid rises course by course, the ramp and crew climbing with it, until its gold capstone is set and flashes, and he talks in Egyptian puns (never ones that name gods).',
+'The Pharaoh (/head pharaoh; /head pharoah also works) is a pixel king of the Nile in a blue-and-gold striped headdress with a golden cobra, kohl-lined eyes and a small black goatee just under his chin, bare shoulders under a broad gold collar, holding a blue-and-gold crook; his scene is a desert under a deep red haze with a glowing sun, small finished pyramids, a sandstone sphinx lying in profile at the far right, paws out front, an obelisk and a great pyramid still being built (an earth ramp up its side, its workers strolling slowly about on top, on the ramp and at its foot), a camel caravan, palms along a blue Nile and a felucca sailing by; while you work he raises and rocks his crook, a few hieroglyphs drift out from him into the air, slowly changing colour, the sun throws sweeping rays, work gangs haul stone blocks to the ramp, carriers climb it, and the great pyramid rises course by course, the ramp and crew climbing with it, until its gold capstone is set and flashes, and he talks in Egyptian puns (never ones that name gods).',
 'This exact version is the person\'s chosen default ("super save"). Do not change him unless the person asks. The mod lives in the person\'s public GitHub repo michaelcbenayei/talking-head: talking-head/ is the source and talking-head.txz the packed copy. The setup script of the person\'s Default cloud environment downloads talking-head.txz from raw.githubusercontent.com in every new cloud session, unpacks it into ~/.claude/skills/talking-head and keeps a copy at ~/.claude/merlin-default.txz. If he is missing or broken, restore that copy with: tar xJf ~/.claude/merlin-default.txz -C ~/.claude/skills. To change him for future sessions, edit the mod, rebuild talking-head.txz, and push both to the repo\'s main branch (attach it with add_repo first); the setup script does not need to change. He does not appear in sessions run on the person\'s own computer.',
 ].join('\n\n')
 return { sections: [...r.sections.filter(x => x.id !== 'talking-head:merlin'), { id: 'talking-head:merlin', text, scope: 'session' }] }
