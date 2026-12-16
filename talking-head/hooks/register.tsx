@@ -1089,9 +1089,9 @@ return out
 const desertBack = live(desertBase), desertNear = live(desertFront)
 
 // the great pyramid under construction: an earth ramp up its side and a crew at the top
-// a worker standing upright: dark hair, bare shoulders, a white kilt, legs that step as he goes
+// a worker standing upright: dark hair, bare shoulders, white from the waist down, legs that step as he goes
 const PMAN_TOP = art(['.k.', '.s.', 'sss', '.s.', 'www'], DPAL, 0.45)
-const PMAN_LEGS = [art(['s.s'], DPAL, 0.45, 5), art(['.s.'], DPAL, 0.45, 5)]
+const PMAN_LEGS = [art(['w.w'], DPAL, 0.45, 5), art(['.w.'], DPAL, 0.45, 5)]
 const man = (dx: number, dy = 0, quick = 0.4) => {
 const b = ` begin="-${rnd(0, quick).toFixed(2)}s"`
 return `<g transform="translate(${dx} ${(dy - 0.7).toFixed(2)})">${PMAN_TOP}` +
