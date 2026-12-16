@@ -2,7 +2,7 @@
 
 A Claude Code mod that draws an animated 8-bit character in the band above the prompt box.
 
-Characters (switch with `/head <name>`): **merlin** (default), **bob**, **doug**, goof, robot, cat, alien, accountant, ghost, pirate, dog, frog, santa. `/head` on its own hides or shows the band.
+Characters (switch with `/head <name>`): **merlin** (default), **bob**, **doug**, **pharaoh**, goof, robot, cat, alien, accountant, ghost, pirate, dog, frog, santa. `/head` on its own hides or shows the band.
 
 - `talking-head/` is the mod itself (`hooks/register.tsx` holds every character and scene).
 - `talking-head.txz` is the same folder packed up; the cloud environment's setup script downloads it at the start of each session and unpacks it into `~/.claude/skills`.
