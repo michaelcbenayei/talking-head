@@ -915,7 +915,7 @@ const PHARAOH_IDLE = ['*adjusts headdress*', '*polishes the crook*', '*admires t
 const PHARAOH_TAPE = ['#ffd640', '#7fffe8', '#ffffff', '#ffd640']
 
 const PPAL: Record<string, string> = {
-k: '#1c1626', s: '#c68a5c', S: '#a06a42', K: '#3a2416', B: '#7a4a28', G: '#c8951a', b: '#2449a8', g: '#f2c230', Y: '#ffe680', r: '#c8302a', t: '#2fb6a8', w: '#ffffff',
+k: '#1c1626', s: '#c68a5c', S: '#a06a42', K: '#3a2416', G: '#c8951a', b: '#2449a8', g: '#f2c230', Y: '#ffe680', r: '#c8302a', t: '#2fb6a8', w: '#ffffff',
 }
 const P_BASE = [
 '................',
@@ -931,9 +931,9 @@ const P_BASE = [
 'kbbksssSSssskbbk',
 'kggksssssssskggk',
 'kbbksskkkksskbbk',
-'kggkksBBBBskkggk',
-'kssGgggBBgggGssk',
-'ksGgtYgtgtYgtGsk',
+'kggkksssssskkggk',
+'kssGgggkkgggGssk',
+'ksGgtYgkkgYtgGsk',
 ]
 const P_BLINK = 'kggksSSssSSskggk'
 const P_TALK = ['kbbksskrrksskbbk', 'kbbkskrrrrkskbbk', 'kbbksskkkksskbbk']
@@ -1303,7 +1303,7 @@ const text = [
 'Commands the person can type: /head hides or shows him; /head <name> switches character (merlin, bob, doug, pharaoh, goof, robot, cat, alien, accountant, ghost, pirate, dog, frog, santa); /head merlin brings Merlin back.',
 'Bob (/head bob) is a hard-hat foreman over a busy street and a sandy lot; while you work he barks orders and his crew builds.',
 'Captain Doug (/head doug) is a swaggering, smirking starship captain in an orange tunic who talks in dramatic pauses; his scene is a chase cam just behind his ship, flying toward a far ringed planet with stars drifting past; while you work it jumps to warp, stars streaking out from the vanishing point, escort fighters weaving and firing, and he swings a steering wheel back and forth and calls orders without the smirk.',
-'The Pharaoh (/head pharaoh; /head pharoah also works) is a pixel king of the Nile in a blue-and-gold striped headdress with a golden cobra, kohl-lined eyes and a goatee, bare shoulders under a broad gold collar, holding a blue-and-gold crook; his scene is a desert under a deep red haze with a glowing sun, three pyramids and an obelisk, a camel caravan, palms along the Nile and a felucca sailing by; while you work he raises and rocks his crook, golden sparks fly off it, the sun throws sweeping rays, the capstones flash, gold hieroglyphs rise over the sand and work gangs haul stone blocks toward the great pyramid, and he talks in Egyptian puns (never ones that name gods).',
+'The Pharaoh (/head pharaoh; /head pharoah also works) is a pixel king of the Nile in a blue-and-gold striped headdress with a golden cobra, kohl-lined eyes and a small black goatee just under his chin, bare shoulders under a broad gold collar, holding a blue-and-gold crook; his scene is a desert under a deep red haze with a glowing sun, three pyramids and an obelisk, a camel caravan, palms along the Nile and a felucca sailing by; while you work he raises and rocks his crook, golden sparks fly off it, the sun throws sweeping rays, the capstones flash, gold hieroglyphs rise over the sand and work gangs haul stone blocks toward the great pyramid, and he talks in Egyptian puns (never ones that name gods).',
 'This exact version is the person\'s chosen default ("super save"). Do not change him unless the person asks. The mod lives in the person\'s public GitHub repo michaelcbenayei/talking-head: talking-head/ is the source and talking-head.txz the packed copy. The setup script of the person\'s Default cloud environment downloads talking-head.txz from raw.githubusercontent.com in every new cloud session, unpacks it into ~/.claude/skills/talking-head and keeps a copy at ~/.claude/merlin-default.txz. If he is missing or broken, restore that copy with: tar xJf ~/.claude/merlin-default.txz -C ~/.claude/skills. To change him for future sessions, edit the mod, rebuild talking-head.txz, and push both to the repo\'s main branch (attach it with add_repo first); the setup script does not need to change. He does not appear in sessions run on the person\'s own computer.',
 ].join('\n\n')
 return { sections: [...r.sections.filter(x => x.id !== 'talking-head:merlin'), { id: 'talking-head:merlin', text, scope: 'session' }] }
