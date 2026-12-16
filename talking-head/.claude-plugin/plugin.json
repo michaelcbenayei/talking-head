@@ -1,0 +1,1 @@
+{ "name": "talking-head", "version": "0.1.0", "description": "A goofy little head above the prompt that flaps its mouth while Claude is working", "types": "./types/index.d.ts" }
