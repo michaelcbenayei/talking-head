@@ -984,23 +984,23 @@ const BOAT = art(['....w.....', '....ww....', '....wwW...', '....wwwW..', '....w
 // the sphinx, turned three-quarters toward us: the flat-topped striped headdress flaring
 // to the shoulders round a small face, the paws stretched out in front, the body behind
 const SPHINX = art([
-'....lllllll...................',
-'...llslslsll..................',
-'..lsllllllsA.................',
-'..llllllllllA.................',
-'.lsakkllkkasA................',
-'.lalllAAlllaA................',
-'.lsllllllllsA................',
-'.llllkkkklllA................',
-'.lsallllllasAmmmmmm..........',
-'.lllAalllAllAmmmmmmmmmmm.....',
-'..aaaallllaAmmmmmmmmmmmmmA...',
-'..aaaaaaaaAAmmmmmmmmmmmmmmA..',
-'.aaaaaAaaaaAMmmmmmmmmmmmmmMA.',
-'aaaaaAMaaaaAMMMMmmmmmmmmmMMMA.',
-'aaaaAMMaaaaAMMMMMMMMMMMMMMMMM.',
-'MMMMMM.MMMMMMMMMMMMMMMMMMMMMM.'
-], { l: '#eeb47c', a: '#e6a46c', s: '#c4824e', A: '#b8703f', m: '#dc9a62', M: '#9a5638', k: '#6a3420' }, 0.6)
+'......lllllll...................',
+'.....llslslsll..................',
+'....lsllllllsA.................',
+'....llllllllllA.................',
+'..slsakkllkkasAA...............',
+'..llalllAAlllaAA...............',
+'.lslsllllllllsAA...............',
+'.slllllkkkklllAAM..............',
+'.lslsallllllasAAMmmmm..........',
+'.sllllAalllAllAAMmmmmmmmmm.....',
+'....aaaallllaAmmmmmmmmmmmmmA...',
+'....aaaaaaaaAAmmmmmmmmmmmmmmA..',
+'...aaaaaAaaaaAMmmmmmmmmmmmmmMA.',
+'..aaaaaAMaaaaAMMMMmmmmmmmmmMMMA.',
+'..aaaaAMMaaaaAMMMMMMMMMMMMMMMMM.',
+'..MMMMMM.MMMMMMMMMMMMMMMMMMMMMM.'
+], { l: '#eeb47c', a: '#e6a46c', s: '#c4824e', A: '#b8703f', m: '#dc9a62', M: '#9a5638', k: '#6a3420' }, 0.48)
 const DESERT_TOP = 23 // the horizon, where the far dunes begin
 // the small finished pyramids; the great one is drawn on its own, still being built
 const PYRAMIDS: [number, number, number, number][] = [[SCENE_W - 140, 11, 8, 25], [SCENE_W - 46, 9, 6, 26], [SCENE_W - 192, 6, 4, 25], [SCENE_W - 330, 7, 5, 24], [SCENE_W - 312, 5, 3.5, 24]]
@@ -1053,7 +1053,7 @@ out += `<g><path d="M0 0l1 0.8l1 -0.8" fill="none" stroke="#2a0c10" stroke-width
 out += dune(DESERT_TOP, 0.6, 21, 0.4, '#c98660')
 for (const [cx, half, h, base] of PYRAMIDS) out += pyramid(cx, half, h, base)
 // the sphinx, lying guard at the far right, out on the same line as the pyramids
-out += `<g transform="translate(${SCENE_W - 19} ${(25.6 - 16 * 0.6).toFixed(2)})">${SPHINX}</g>`
+out += `<g transform="translate(${SCENE_W - 17} ${(25.6 - 16 * 0.48).toFixed(2)})">${SPHINX}</g>`
 // a tall obelisk off to the left
 const ox = SCENE_W - 236
 out += rc(ox - 0.7, 12, 1.4, 13, '#e6a46c') + rc(ox, 12, 0.7, 13, '#9a5638') + rc(ox - 0.7, 11, 1.4, 1, '#ffd640')
