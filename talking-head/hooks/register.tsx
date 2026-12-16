@@ -795,7 +795,7 @@ const NOVA_SVG = { idle: novaSvg(false), talking: novaSvg(true) }
 const NOVA_BAND_SVG = { idle: novaSvg(false, true), talking: novaSvg(true, true) }
 
 // chase cam: we ride just behind the captain's ship, looking ahead to a vanishing point
-const VX = SCENE_W - 120, VY = 17
+const VX = SCENE_W / 2, VY = 17 // the middle of the picture, which is centred in the band at any width
 const SPAL: Record<string, string> = { k: '#3a4060', w: '#dfe5ef', W: '#aab3c5', n: '#1a1d33', r: '#e8483c', a: '#8a7f74', A: '#6b625a', d: '#3e3833' }
 const SU = 3 * PX
 // the ship seen from behind: a tail fin, wide wings with red tips and two engines facing us
@@ -845,10 +845,10 @@ out += '<defs><radialGradient id="nb"><stop offset="0" stop-color="#b05cff" stop
 '<linearGradient id="pl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c07a"/><stop offset="0.3" stop-color="#e08a5a"/><stop offset="0.5" stop-color="#f2b47c"/><stop offset="0.72" stop-color="#c8684e"/><stop offset="1" stop-color="#a0503e"/></linearGradient>' +
 '<radialGradient id="sh" cx="0.25" cy="0.25" r="0.9"><stop offset="0.45" stop-color="#0a0c22" stop-opacity="0"/><stop offset="1" stop-color="#0a0c22" stop-opacity="0.75"/></radialGradient></defs>'
 out += '<g shape-rendering="geometricPrecision">'
-for (let i = 0; i < 7; i++) out += `<ellipse cx="${rnd(SCENE_W - 380, SCENE_W).toFixed(0)}" cy="${rnd(6, 26).toFixed(0)}" rx="${rnd(14, 34).toFixed(0)}" ry="${rnd(6, 12).toFixed(0)}" fill="url(#${i % 3 ? 'nb' : 'nt'})"/>`
+for (let i = 0; i < 7; i++) out += `<ellipse cx="${rnd(0, SCENE_W).toFixed(0)}" cy="${rnd(6, 26).toFixed(0)}" rx="${rnd(14, 34).toFixed(0)}" ry="${rnd(6, 12).toFixed(0)}" fill="url(#${i % 3 ? 'nb' : 'nt'})"/>`
 out += '</g>'
 out += skyStars(80, SCENE_W, SCENE_H) + popStars(8, SCENE_W, SCENE_H - 2)
-out += `<g transform="translate(${SCENE_W - 360} 7)">${skyExtras(200, 12)}</g>`
+out += `<g transform="translate(${SCENE_W / 2 - 100} 7)">${skyExtras(200, 12)}</g>`
 return out
 }
 const spaceNow = live(spaceBase)
@@ -902,7 +902,7 @@ rot(`${k ? 6 : -6};${k ? -4 : 4};${k ? 6 : -6}`, rnd(2.5, 3.5).toFixed(1), ' add
 return out + shipBack(true)
 }
 const novaScene = (working: boolean): Scene => ({
-sky: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SCENE_W} ${SCENE_H}" preserveAspectRatio="xMaxYMax slice" shape-rendering="crispEdges">${spaceNow()}${working ? spaceWork() : spaceIdle()}</svg>`,
+sky: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SCENE_W} ${SCENE_H}" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges">${spaceNow()}${working ? spaceWork() : spaceIdle()}</svg>`,
 fly: EMPTY_FLY,
 })
 // ---------- the Pharaoh: a pixel king of the Nile, over a desert of pyramids ----------
@@ -1223,11 +1223,11 @@ const pharaohScene = (working: boolean): Scene => ({
 sky: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SCENE_W} ${SCENE_H}" preserveAspectRatio="xMaxYMax slice" shape-rendering="crispEdges">${desertBack()}${working ? bigWork() : bigIdle()}${desertNear()}${working ? desertWork() : ''}</svg>`,
 fly: working ? crookSparks() : EMPTY_FLY,
 })
-type Pixel = { band: { idle: string; talking: string }; mini: string; name: string; doing: string; scene: (w: boolean) => Scene; idleColor?: string; tape?: string[]; idle?: Scene; work?: Scene }
+type Pixel = { band: { idle: string; talking: string }; mini: string; name: string; doing: string; scene: (w: boolean) => Scene; idleColor?: string; tape?: string[]; center?: boolean; idle?: Scene; work?: Scene }
 const PIXEL: Record<string, Pixel> = {
 merlin: { band: MERLIN_BAND_SVG, mini: MERLIN_SVG.talking, name: 'Merlin the pixel wizard', doing: 'his wand pouring out magic', scene, idleColor: '#3d4a7a', tape: ['#6a2bd6', '#d62b8a', '#1f5fd6', '#c96a00', '#6a2bd6'] },
 bob: { band: BOB_BAND_SVG, mini: BOB_SVG.talking, name: 'Bob the pixel foreman', doing: 'pointing and barking orders at his crew', scene: bobScene, idleColor: '#eef0f6', tape: ['#ffd21a', '#fff', '#b8bcc6', '#ffd21a'] },
-doug: { band: NOVA_BAND_SVG, mini: NOVA_SVG.talking, name: 'Captain Doug the pixel starship captain', doing: 'steering his ship as it jumps to warp', scene: novaScene, idleColor: '#c9d6ff', tape: NOVA_TAPE },
+doug: { band: NOVA_BAND_SVG, mini: NOVA_SVG.talking, name: 'Captain Doug the pixel starship captain', doing: 'steering his ship as it jumps to warp', scene: novaScene, idleColor: '#c9d6ff', tape: NOVA_TAPE, center: true },
 pharaoh: { band: PHARAOH_BAND_SVG, mini: PHARAOH_SVG.talking, name: 'the Pharaoh, a pixel king of the Nile', doing: 'speaking hieroglyphs into the air as his workers build the great pyramid', scene: pharaohScene, idleColor: '#ffe2cc', tape: PHARAOH_TAPE },
 }
 const pixelScene = (p: Pixel, working: boolean): Scene => {
@@ -1476,8 +1476,8 @@ return (
 <Box flexDirection="column" backgroundColor={SKY} width="100%" overflow="hidden">
 {/* An invisible post that gives the band its height: top gap, Merlin, and the sunset below him. */}
 <Svg source={EMPTY_FLY} alt="" width={3} height={(3 + 17 + HAZE_H) * 3} />
-{/* The whole sky, one picture. */}
-<Box position="absolute" top={0} bottom={0} left={0} right={0} overflow="hidden" flexDirection="row-reverse" alignItems="flex-end">
+{/* The whole sky, one picture: pinned to the right edge, or centred (Doug, so his ship stays mid-band at any width). */}
+<Box position="absolute" top={0} bottom={0} left={0} right={0} overflow="hidden" flexDirection={pix.center ? 'row' : 'row-reverse'} justifyContent={pix.center ? 'center' : 'flex-start'} alignItems="flex-end">
 <Svg source={sc.sky} alt="" width={SCENE_W * 3} height={SCENE_H * 3} />
 </Box>
 {/* Merlin and his words, in a layer painted after the sky, so on top of it. */}
