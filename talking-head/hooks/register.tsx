@@ -981,20 +981,26 @@ const CAMEL = [
 ]
 const PALM = art(['.g...g.', 'gGg.gGg', '.ggggg.', 'g..t..g', '...t...', '...t...', '..t....', '..t....', '..t....'], DPAL, 0.5)
 const BOAT = art(['....w.....', '....ww....', '....wwW...', '....wwwW..', '....wwwwW.', '....k.....', 'nnnnnnnnnn', '.NNNNNNNN.'], DPAL, 0.5)
-// the sphinx, lying in profile with its paws out front, in the same sandstone as the pyramids
+// the sphinx, turned three-quarters toward us: the flat-topped striped headdress flaring
+// to the shoulders round a small face, the paws stretched out in front, the body behind
 const SPHINX = art([
-'......oooo................',
-'.....oaAaAo...............',
-'....oaAaaaAo..............',
-'....oakaaaAo..............',
-'....oaaaaaAo..............',
-'....oaSaaAaoooooooooooo...',
-'.....oaaAaammmmmmmmmmmmoo.',
-'......oaaammmmmmmmmmmmmmmo',
-'ooooooaaaaammmmmmmmmmmmmMo',
-'aaaaaaaaaaaMMMMMMMMMMMMMMo',
-'oooooooooooooooooooooooooo'
-], { a: '#e6a46c', A: '#b8703f', m: '#dc9a62', M: '#9a5638', k: '#6a3420', S: '#c4824e', o: '#b07040' }, 0.75)
+'......ssssss..................',
+'.....llllllll.................',
+'....lssssssssA................',
+'...llsaaaaaalAA...............',
+'...lslakaakalsM...............',
+'..llsaaaAaaasMMA..............',
+'..lslaaaAAaalsMM..............',
+'.llsl.aakkaa.lsMA.............',
+'.lslll.aaaa.llsMMmmmmmm.......',
+'llslll.aaaa.lllsMmmmmmmmmmm...',
+'....aaaaaaaaAA..Ammmmmmmmmmm..',
+'....aaaaaaaaAAmmmmmmmmmmmmmmA.',
+'...aaaAaaaaaAAMmmmmmmmmmmmmMA.',
+'..aaaAMaaaaaAMMMMmmmmmmmmmMMA.',
+'.aaaaMMaaaaAMMMMMMMMMMMMMMMMM.',
+'.MMMMM.MMMMMMMMMMMMMMMMMMMMMM.'
+], { l: '#eeb47c', a: '#e6a46c', s: '#c4824e', A: '#b8703f', m: '#dc9a62', M: '#9a5638', k: '#6a3420' }, 0.6)
 const DESERT_TOP = 23 // the horizon, where the far dunes begin
 // the small finished pyramids; the great one is drawn on its own, still being built
 const PYRAMIDS: [number, number, number, number][] = [[SCENE_W - 140, 11, 8, 25], [SCENE_W - 46, 9, 6, 26], [SCENE_W - 192, 6, 4, 25], [SCENE_W - 330, 7, 5, 24], [SCENE_W - 312, 5, 3.5, 24]]
@@ -1055,7 +1061,7 @@ return out
 function desertFront(): string {
 let out = dune(25.4, 0.5, 17, 2.1, '#dc9a68')
 // the sphinx, lying guard at the far right
-out += `<g transform="translate(${SCENE_W - 21} ${(27.4 - 11 * 0.75).toFixed(2)})">${SPHINX}</g>`
+out += `<g transform="translate(${SCENE_W - 19} ${(27.4 - 16 * 0.6).toFixed(2)})">${SPHINX}</g>`
 // the green bank, palms and the river Nile with sunlight glinting on it
 out += rc(0, 27.4, SCENE_W, 0.9, '#5e6a30') + rc(0, 28.2, SCENE_W, SCENE_H - 28.2, '#33488c') + rc(0, 28.2, SCENE_W, 0.5, '#50609e')
 for (let i = 0; i < 16; i++) {
@@ -1390,7 +1396,7 @@ const text = [
 'Commands the person can type: /head hides or shows him; /head <name> switches character (merlin, bob, doug, pharaoh, goof, robot, cat, alien, accountant, ghost, pirate, dog, frog, santa); /head merlin brings Merlin back.',
 'Bob (/head bob) is a hard-hat foreman over a busy street and a sandy lot; while you work he barks orders and his crew builds.',
 'Captain Doug (/head doug) is a swaggering, smirking starship captain in an orange tunic who talks in dramatic pauses; his scene is a chase cam just behind his ship, flying toward a far ringed planet with stars drifting past; while you work it jumps to warp, stars streaking out from the vanishing point, escort fighters weaving and firing, and he swings a steering wheel back and forth and calls orders without the smirk.',
-'The Pharaoh (/head pharaoh; /head pharoah also works) is a pixel king of the Nile in a blue-and-gold striped headdress with a golden cobra, kohl-lined eyes and a small black goatee just under his chin, bare shoulders under a broad gold collar, holding a blue-and-gold crook; his scene is a desert under a deep red haze with a glowing sun, small finished pyramids, a sandstone sphinx lying in profile at the far right, paws out front, an obelisk and a great pyramid still being built (an earth ramp up its side, its workers strolling slowly about on top, on the ramp and at its foot), a camel caravan, palms along a blue Nile and a felucca sailing by; while you work he raises and rocks his crook, a few hieroglyphs drift out from him into the air, slowly changing colour, the sun throws sweeping rays, work gangs haul stone blocks to the ramp, carriers climb it, and the great pyramid rises course by course, the ramp and crew climbing with it, until its gold capstone is set and flashes, and he talks in Egyptian puns (never ones that name gods).',
+'The Pharaoh (/head pharaoh; /head pharoah also works) is a pixel king of the Nile in a blue-and-gold striped headdress with a golden cobra, kohl-lined eyes and a small black goatee just under his chin, bare shoulders under a broad gold collar, holding a blue-and-gold crook; his scene is a desert under a deep red haze with a glowing sun, small finished pyramids, a sandstone sphinx at the far right, turned three-quarters toward the viewer with a head like the Great Sphinx (flat-topped striped headdress flaring to the shoulders), an obelisk and a great pyramid still being built (an earth ramp up its side, its workers strolling slowly about on top, on the ramp and at its foot), a camel caravan, palms along a blue Nile and a felucca sailing by; while you work he raises and rocks his crook, a few hieroglyphs drift out from him into the air, slowly changing colour, the sun throws sweeping rays, work gangs haul stone blocks to the ramp, carriers climb it, and the great pyramid rises course by course, the ramp and crew climbing with it, until its gold capstone is set and flashes, and he talks in Egyptian puns (never ones that name gods).',
 'This exact version is the person\'s chosen default ("super save"). Do not change him unless the person asks. The mod lives in the person\'s public GitHub repo michaelcbenayei/talking-head: talking-head/ is the source and talking-head.txz the packed copy. The setup script of the person\'s Default cloud environment downloads talking-head.txz from raw.githubusercontent.com in every new cloud session, unpacks it into ~/.claude/skills/talking-head and keeps a copy at ~/.claude/merlin-default.txz. If he is missing or broken, restore that copy with: tar xJf ~/.claude/merlin-default.txz -C ~/.claude/skills. To change him for future sessions, edit the mod, rebuild talking-head.txz, and push both to the repo\'s main branch (attach it with add_repo first); the setup script does not need to change. He does not appear in sessions run on the person\'s own computer.',
 ].join('\n\n')
 return { sections: [...r.sections.filter(x => x.id !== 'talking-head:merlin'), { id: 'talking-head:merlin', text, scope: 'session' }] }
