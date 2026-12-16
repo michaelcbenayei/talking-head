@@ -1089,7 +1089,15 @@ return out
 const desertBack = live(desertBase), desertNear = live(desertFront)
 
 // the great pyramid under construction: an earth ramp up its side and a crew at the top
-const man = (dx: number, dy = 0, quick = 0.4) => `<g transform="translate(${dx} ${dy})">${art(['..s', '.ww', 'www', 'w.w'], DPAL, 0.5)}${mv('0 0;0.2 -0.2', quick, ` calcMode="discrete" begin="-${rnd(0, quick).toFixed(2)}s"`)}</g>`
+// a worker standing upright: dark hair, bare shoulders, a white kilt, legs that step as he goes
+const PMAN_TOP = art(['.k.', '.s.', 'sss', '.s.', 'www'], DPAL, 0.45)
+const PMAN_LEGS = [art(['s.s'], DPAL, 0.45, 5), art(['.s.'], DPAL, 0.45, 5)]
+const man = (dx: number, dy = 0, quick = 0.4) => {
+const b = ` begin="-${rnd(0, quick).toFixed(2)}s"`
+return `<g transform="translate(${dx} ${(dy - 0.7).toFixed(2)})">${PMAN_TOP}` +
+`<g>${PMAN_LEGS[0]}${an('opacity', '1;0', quick, ' calcMode="discrete"' + b)}</g><g opacity="0">${PMAN_LEGS[1]}${an('opacity', '0;1', quick, ' calcMode="discrete"' + b)}</g>` +
+`${mv('0 0;0 -0.15', quick, ' calcMode="discrete"' + b)}</g>`
+}
 const block = (x: number, y: number) => rc(x, y, 2, 1.4, '#d9b47a') + rc(x, y, 2, 0.4, '#ecd09a') + rc(x + 1.5, y, 0.5, 1.4, '#b8935a')
 const rampTop = (t: number) => { const tt = Math.min(t, BIG.h - 2); return [BIG.cx - BIG.half * (1 - tt / BIG.h), BIG.base - tt] as const }
 const rampD = (t: number) => { const [x, y] = rampTop(t); return `M${RAMP0} ${BIG.base}L${x.toFixed(2)} ${y}H${BIG.cx}V${BIG.base}z` }
