@@ -390,11 +390,11 @@ return `<g fill="${color}" opacity="0.85">${body}<animateTransform attributeName
 // a low rolling range off to the left of the mountain, two hazy layers of smooth hills,
 // fading out at its far end; drawn from fixed waves, so it is the same every session and never resets
 const range = (x0: number, x1: number, h: (x: number) => number, color: string) => {
-// standing on the bottom line, the same as the mountain, its hills rising as high above the horizon as before
+// the same low hills, just moved down so they stand on the bottom line
 let d = `M${x0} ${SCENE_H}`
 for (let x = x0; x < x1; x++) {
 const t = Math.min(1, (x - x0) / 30), fade = t * t * (3 - 2 * t)
-d += `V${(SCENE_H - (SCENE_H - SCENE_HAZE_Y + Math.max(0, h(x))) * fade).toFixed(2)}H${x + 1}`
+d += `V${(SCENE_H - 0.6 - Math.max(0, h(x)) * fade).toFixed(2)}H${x + 1}`
 }
 return `<path d="${d}V${SCENE_H}z" fill="${color}"/>`
 }
