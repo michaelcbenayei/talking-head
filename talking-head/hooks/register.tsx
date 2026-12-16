@@ -981,9 +981,22 @@ const CAMEL = [
 ]
 const PALM = art(['.g...g.', 'gGg.gGg', '.ggggg.', 'g..t..g', '...t...', '...t...', '..t....', '..t....', '..t....'], DPAL, 0.5)
 const BOAT = art(['....w.....', '....ww....', '....wwW...', '....wwwW..', '....wwwwW.', '....k.....', 'nnnnnnnnnn', '.NNNNNNNN.'], DPAL, 0.5)
+const SPHINX = art([
+'......oooo................',
+'.....oaAaAo...............',
+'....oaAaaaAo..............',
+'....oakaaaAo..............',
+'....oaaaaaAo..............',
+'....oaSaaAaoooooooooooo...',
+'.....oaaAaammmmmmmmmmmmoo.',
+'......oaaammmmmmmmmmmmmmmo',
+'ooooooaaaaammmmmmmmmmmmmMo',
+'aaaaaaaaaaaMMMMMMMMMMMMMMo',
+'oooooooooooooooooooooooooo'
+], { a: '#f0b27a', A: '#b8703f', m: '#dc965e', M: '#a8653a', k: '#2a120c', S: '#c47e4c', o: '#5a2a18' }, 0.75)
 const DESERT_TOP = 23 // the horizon, where the far dunes begin
 // the small finished pyramids; the great one is drawn on its own, still being built
-const PYRAMIDS: [number, number, number, number][] = [[SCENE_W - 140, 11, 8, 25], [SCENE_W - 38, 9, 6, 26], [SCENE_W - 192, 6, 4, 25], [SCENE_W - 330, 7, 5, 24], [SCENE_W - 312, 5, 3.5, 24]]
+const PYRAMIDS: [number, number, number, number][] = [[SCENE_W - 140, 11, 8, 25], [SCENE_W - 46, 9, 6, 26], [SCENE_W - 192, 6, 4, 25], [SCENE_W - 330, 7, 5, 24], [SCENE_W - 312, 5, 3.5, 24]]
 const BIG = { cx: SCENE_W - 82, half: 22, h: 16, base: 25, done: 6 } // done: courses already laid
 const RAMP0 = BIG.cx - BIG.half - 18 // where the building ramp meets the ground
 // a wavy band of sand, drawn as one stepped path
@@ -1040,10 +1053,12 @@ return out
 // the near sand, the river, palms, a boat and a camel caravan, in front of the great pyramid
 function desertFront(): string {
 let out = dune(25.4, 0.5, 17, 2.1, '#dc9a68')
+// the sphinx, lying guard at the far right
+out += `<g transform="translate(${SCENE_W - 21} ${(27.4 - 11 * 0.75).toFixed(2)})">${SPHINX}</g>`
 // the green bank, palms and the river Nile with sunlight glinting on it
-out += rc(0, 27.4, SCENE_W, 0.9, '#5e6a30') + rc(0, 28.2, SCENE_W, SCENE_H - 28.2, '#4a2a48') + rc(0, 28.2, SCENE_W, 0.5, '#7a3a48')
+out += rc(0, 27.4, SCENE_W, 0.9, '#5e6a30') + rc(0, 28.2, SCENE_W, SCENE_H - 28.2, '#33488c') + rc(0, 28.2, SCENE_W, 0.5, '#50609e')
 for (let i = 0; i < 16; i++) {
-const x = SCENE_W - rnd(0, 520)
+const x = SCENE_W - rnd(24, 520) // none in front of the sphinx
 out += `<g transform="translate(${x.toFixed(1)} 23.6)">${PALM}</g>`
 }
 for (let i = 0; i < 70; i++) {
@@ -1112,7 +1127,7 @@ const flash = `<g opacity="0" shape-rendering="geometricPrecision" transform="tr
 return ramp + edge + out + crew + flash
 }
 
-// little gold hieroglyphs that rise and fade over the desert while he works
+// little hieroglyphs that pour out from him as he speaks, sparkling in jewel colours
 const HIEROGLYPHS = [
 ['.yyy.', '.y.y.', '.yyy.', 'yyyyy', '..y..', '..y..'],
 ['..yyy..', '.y.k.y.', 'yyyyyyy', '...y.y.', '...y..y'],
@@ -1121,7 +1136,7 @@ const HIEROGLYPHS = [
 ['.y.y.y', 'y.y.y.'],
 ['.y', 'yy', 'yy', 'yy', '.y', '.y'],
 ['.yyy.', 'yyyyy', 'yyyyy', '.yyy.'],
-].map(rows => art(rows, DPAL, 0.6))
+].map(rows => art(rows, { y: 'currentColor', k: '#1c1626' }, 0.6))
 function desertWork(): string {
 const sx = SCENE_W - 172, sy = SCENE_H - 27 + 5
 // the sun's rays, sweeping slowly and pulsing
@@ -1137,12 +1152,6 @@ const y = base - h + 0.5
 out += `<g shape-rendering="geometricPrecision" transform="translate(${cx} ${y})"><circle r="2.5" fill="#fff6c0" opacity="0.5">${an('r', '1;3;1', rnd(0.8, 1.4).toFixed(2))}</circle>` +
 rc(-2.5, -PX / 2, 5, PX, '#ffffff') + rc(-PX / 2, -2.5, PX, 5, '#ffffff') + `${an('opacity', '1;0.4;1', rnd(0.6, 1).toFixed(2))}</g>`
 }
-// hieroglyphs rising
-for (let i = 0; i < 22; i++) {
-const x = SCENE_W - rnd(10, 420), y0 = rnd(18, 26), d = rnd(4, 7), b = ` begin="-${rnd(0, d).toFixed(2)}s"`
-out += `<g opacity="0">${pickOf(HIEROGLYPHS)}${mv(`${x.toFixed(1)} ${y0.toFixed(1)};${(x + rnd(-4, 4)).toFixed(1)} ${(y0 - rnd(10, 16)).toFixed(1)}`, d.toFixed(2), b)}` +
-an('opacity', '0;1;1;0', d.toFixed(2), ` keyTimes="0;0.2;0.7;1"${b}`) + '</g>'
-}
 // a work gang hauling a stone block on a sledge toward the great pyramid
 const gang = `<path d="M0 1 H-1.2 M-0.2 1.3 L-12 1.6" stroke="#7a5a32" stroke-width="0.25"/>` +
 rc(0, -1.4, 4, 3, '#d9b47a') + rc(0, -1.4, 4, 0.5, '#ecd09a') + rc(3.3, -1.4, 0.7, 3, '#b8935a') + rc(-0.3, 1.6, 4.6, 0.5, '#7a4a26') +
@@ -1151,11 +1160,18 @@ const gd = 26
 for (const k of [0, 1]) out += `<g>${gang}${mv(`${SCENE_W - 330} 24.4;${RAMP0 - 6} 24.4`, gd, ` begin="-${(k * gd / 2).toFixed(1)}s"`)}${an('opacity', '0;1;1;0', gd, ` keyTimes="0;0.05;0.92;1" begin="-${(k * gd / 2).toFixed(1)}s"`)}</g>`
 return out
 }
-// golden sparks drifting off the crook
-const crookSparks = () => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${FLY_W} ${FLY_H}" shape-rendering="geometricPrecision">` + Array.from({ length: 9 }, (_, i) => {
-const d = rnd(1.8, 3).toFixed(2), b = ` begin="${(i * 0.35).toFixed(2)}s"`, y = rnd(1.5, 7)
-return `<g opacity="0"><path d="M0 -0.7L0.7 0L0 0.7L-0.7 0z" fill="${pickOf(['#ffd640', '#fff4c0', '#2fd6c8'])}"/>` +
-mv(`1 ${(y - 2).toFixed(1)};${rnd(40, 110).toFixed(0)} ${y.toFixed(1)}`, d, b) + an('opacity', '1;1;0', d, ` keyTimes="0;0.6;1"${b}`) + '</g>'
+// as he speaks, hieroglyphs stream out from him, each one sparkling through jewel colours
+const GLYPH_COLORS = ['#ffd640', '#2fd6c8', '#ff7ab8', '#ffffff', '#7fa8ff', '#9dff8a']
+const crookSparks = () => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${FLY_W} ${FLY_H}" shape-rendering="crispEdges">` + Array.from({ length: 14 }, (_, i) => {
+const d = rnd(2.6, 4), b = ` begin="${(i * 0.32).toFixed(2)}s"`, y0 = rnd(3, 6), y1 = rnd(0.5, 6.5)
+const cols = Array.from({ length: 5 }, () => pickOf(GLYPH_COLORS)).join(';')
+const glyph = i % 3 === 2
+? '<path d="M0 -0.7L0.7 0L0 0.7L-0.7 0z" fill="currentColor" shape-rendering="geometricPrecision"/>'
+: `<g transform="translate(-1.5 -1.8)">${pickOf(HIEROGLYPHS)}</g>`
+return `<g opacity="0" color="${pickOf(GLYPH_COLORS)}">${glyph}` +
+`<animate attributeName="color" values="${cols}" dur="${rnd(0.6, 1.2).toFixed(2)}s" calcMode="discrete" repeatCount="indefinite"/>` +
+mv(`1 ${y0.toFixed(1)};${rnd(45, 120).toFixed(0)} ${y1.toFixed(1)}`, d.toFixed(2), ` calcMode="spline" keySplines="0.2 0.6 0.4 1"${b}`) +
+an('opacity', '1;1;0', d.toFixed(2), ` keyTimes="0;0.7;1"${b}`) + '</g>'
 }).join('') + '</svg>'
 const pharaohScene = (working: boolean): Scene => ({
 sky: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SCENE_W} ${SCENE_H}" preserveAspectRatio="xMaxYMax slice" shape-rendering="crispEdges">${desertBack()}${working ? bigWork() : bigIdle()}${desertNear()}${working ? desertWork() : ''}</svg>`,
@@ -1166,7 +1182,7 @@ const PIXEL: Record<string, Pixel> = {
 merlin: { band: MERLIN_BAND_SVG, mini: MERLIN_SVG.talking, name: 'Merlin the pixel wizard', doing: 'his wand pouring out magic', scene, idleColor: '#3d4a7a', tape: ['#6a2bd6', '#d62b8a', '#1f5fd6', '#c96a00', '#6a2bd6'] },
 bob: { band: BOB_BAND_SVG, mini: BOB_SVG.talking, name: 'Bob the pixel foreman', doing: 'pointing and barking orders at his crew', scene: bobScene, idleColor: '#eef0f6', tape: ['#ffd21a', '#fff', '#b8bcc6', '#ffd21a'] },
 doug: { band: NOVA_BAND_SVG, mini: NOVA_SVG.talking, name: 'Captain Doug the pixel starship captain', doing: 'steering his ship as it jumps to warp', scene: novaScene, idleColor: '#c9d6ff', tape: NOVA_TAPE },
-pharaoh: { band: PHARAOH_BAND_SVG, mini: PHARAOH_SVG.talking, name: 'the Pharaoh, a pixel king of the Nile', doing: 'raising his crook as his workers build the great pyramid', scene: pharaohScene, idleColor: '#ffe2cc', tape: PHARAOH_TAPE },
+pharaoh: { band: PHARAOH_BAND_SVG, mini: PHARAOH_SVG.talking, name: 'the Pharaoh, a pixel king of the Nile', doing: 'speaking hieroglyphs into the air as his workers build the great pyramid', scene: pharaohScene, idleColor: '#ffe2cc', tape: PHARAOH_TAPE },
 }
 const pixelScene = (p: Pixel, working: boolean): Scene => {
 if (working) return (p.work ??= p.scene(true))
@@ -1358,7 +1374,7 @@ const text = [
 'Commands the person can type: /head hides or shows him; /head <name> switches character (merlin, bob, doug, pharaoh, goof, robot, cat, alien, accountant, ghost, pirate, dog, frog, santa); /head merlin brings Merlin back.',
 'Bob (/head bob) is a hard-hat foreman over a busy street and a sandy lot; while you work he barks orders and his crew builds.',
 'Captain Doug (/head doug) is a swaggering, smirking starship captain in an orange tunic who talks in dramatic pauses; his scene is a chase cam just behind his ship, flying toward a far ringed planet with stars drifting past; while you work it jumps to warp, stars streaking out from the vanishing point, escort fighters weaving and firing, and he swings a steering wheel back and forth and calls orders without the smirk.',
-'The Pharaoh (/head pharaoh; /head pharoah also works) is a pixel king of the Nile in a blue-and-gold striped headdress with a golden cobra, kohl-lined eyes and a small black goatee just under his chin, bare shoulders under a broad gold collar, holding a blue-and-gold crook; his scene is a desert under a deep red haze with a glowing sun, small finished pyramids, an obelisk and a great pyramid still being built (an earth ramp up its side, a crew resting at the top), a camel caravan, palms along the Nile and a felucca sailing by; while you work he raises and rocks his crook, golden sparks fly off it, the sun throws sweeping rays, gold hieroglyphs rise over the sand, work gangs haul stone blocks to the ramp, carriers climb it, and the great pyramid rises course by course, the ramp and crew climbing with it, until its gold capstone is set and flashes, and he talks in Egyptian puns (never ones that name gods).',
+'The Pharaoh (/head pharaoh; /head pharoah also works) is a pixel king of the Nile in a blue-and-gold striped headdress with a golden cobra, kohl-lined eyes and a small black goatee just under his chin, bare shoulders under a broad gold collar, holding a blue-and-gold crook; his scene is a desert under a deep red haze with a glowing sun, small finished pyramids, a sphinx lying at the far right, an obelisk and a great pyramid still being built (an earth ramp up its side, a crew resting at the top), a camel caravan, palms along a blue Nile and a felucca sailing by; while you work he raises and rocks his crook, hieroglyphs stream out from him into the air, sparkling through gold, turquoise, pink, blue, green and white, the sun throws sweeping rays, work gangs haul stone blocks to the ramp, carriers climb it, and the great pyramid rises course by course, the ramp and crew climbing with it, until its gold capstone is set and flashes, and he talks in Egyptian puns (never ones that name gods).',
 'This exact version is the person\'s chosen default ("super save"). Do not change him unless the person asks. The mod lives in the person\'s public GitHub repo michaelcbenayei/talking-head: talking-head/ is the source and talking-head.txz the packed copy. The setup script of the person\'s Default cloud environment downloads talking-head.txz from raw.githubusercontent.com in every new cloud session, unpacks it into ~/.claude/skills/talking-head and keeps a copy at ~/.claude/merlin-default.txz. If he is missing or broken, restore that copy with: tar xJf ~/.claude/merlin-default.txz -C ~/.claude/skills. To change him for future sessions, edit the mod, rebuild talking-head.txz, and push both to the repo\'s main branch (attach it with add_repo first); the setup script does not need to change. He does not appear in sessions run on the person\'s own computer.',
 ].join('\n\n')
 return { sections: [...r.sections.filter(x => x.id !== 'talking-head:merlin'), { id: 'talking-head:merlin', text, scope: 'session' }] }
