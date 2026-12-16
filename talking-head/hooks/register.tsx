@@ -389,10 +389,14 @@ return `<g fill="${color}" opacity="0.85">${body}<animateTransform attributeName
 }
 // a small jagged range off to the left of the mountain: two hazy layers of sharp peaks standing
 // on the bottom line, snow on the tallest, rising out of the horizon at its far end
-const range = (x0: number, x1: number, lo: number, hi: number, gap: number, color: string, snowAbove: number) => {
+// the range is fixed: a seeded random, so its skyline is the same in every session and never resets
+const range = (x0: number, x1: number, lo: number, hi: number, gap: number, color: string, snowAbove: number, seed: number) => {
+let st = seed >>> 0
+const rand = () => { st = (st + 0x6d2b79f5) >>> 0; let t = st; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296 }
+const rr = (a: number, b: number) => a + rand() * (b - a)
 // peaks of mixed heights and slopes, some close together, some far apart
 const peaks: [number, number, number][] = []
-for (let x = x0 + rnd(0, gap); x < x1; x += rnd(gap * 0.5, gap * 1.6)) peaks.push([x, lo + (hi - lo) * Math.random() ** 1.6, rnd(0.4, 0.85)])
+for (let x = x0 + rr(0, gap); x < x1; x += rr(gap * 0.5, gap * 1.6)) peaks.push([x, lo + (hi - lo) * rand() ** 1.6, rr(0.4, 0.85)])
 const height = (x: number) => {
 const t = Math.min(1, (x - x0) / 26), fade = t * t * (3 - 2 * t)
 return Math.max(0, ...peaks.map(([px, ph, sl]) => ph - Math.abs(x - px) * sl)) * fade
@@ -405,8 +409,8 @@ if (hgt > snowAbove) snow += `M${x} ${(SCENE_H - hgt).toFixed(1)}h1v${Math.min(1
 }
 return `<path d="${d}V${SCENE_H}z" fill="${color}"/>` + (snow ? `<path d="${snow}" fill="#f4f8ff"/>` : '')
 }
-out += range(mx - 112, mx + 40, 2.5, 7.2, 12, '#c6d8ec', 5.9)
-out += range(mx - 82, mx + 40, 2, 5.2, 10, '#b2c9e3', 4.5)
+out += range(mx - 112, mx + 40, 2.5, 7.2, 12, '#c6d8ec', 5.9, 1729)
+out += range(mx - 82, mx + 40, 2, 5.2, 10, '#b2c9e3', 4.5, 4242)
 const shapes = [[4, 9, 13], [6, 10], [3, 8, 12], [5, 9]]
 for (let i = 0; i < 7; i++) out += cloud(shapes[i % shapes.length] ?? [6, 10], SCENE_HAZE_Y - 3 + Math.floor(Math.random() * 2), '#ffffff', 300 + Math.random() * 260)
 // a few low ones that drift across the distant range (drawn before the main mountain, so they pass behind it)
@@ -1421,7 +1425,7 @@ on('prompt.compose', async ($, e, next) => {
 const r = await next(e)
 const text = [
 '# Merlin, the talking head',
-'This session has a small mod installed called "talking-head". It draws Merlin, an 8-bit pixel wizard with a purple pointy hat, a gold tassel and a white beard, in the band just above the prompt box (desktop and phone apps; an ASCII version in a terminal). Behind him is a bright daytime sky with a thin strip of outer space along the very top (twinkling stars, bigger + stars that pop in, a slowly turning galaxy and now and then a shooting star), fading into blue; a pale crescent moon (the sun is below the horizon) over a hazy blue mountain with green pines in the bottom-right corner, a small, distant range of pale blue peaks to its left, a few of them snow-capped, with low clouds drifting in front of it (but behind the main mountain), a pale horizon along the bottom, and white clouds drifting left to right.',
+'This session has a small mod installed called "talking-head". It draws Merlin, an 8-bit pixel wizard with a purple pointy hat, a gold tassel and a white beard, in the band just above the prompt box (desktop and phone apps; an ASCII version in a terminal). Behind him is a bright daytime sky with a thin strip of outer space along the very top (twinkling stars, bigger + stars that pop in, a slowly turning galaxy and now and then a shooting star), fading into blue; a pale crescent moon (the sun is below the horizon) over a hazy blue mountain with green pines in the bottom-right corner, a small, distant range of pale blue peaks to its left (its skyline is fixed by a seed: never change or reset it unless the person asks), a few of them snow-capped, with low clouds drifting in front of it (but behind the main mountain), a pale horizon along the bottom, and white clouds drifting left to right.',
 'While you (Claude) are working he holds a wand, his tassel whirls, magic swirls and sparkles fill the sky, and his wizard puns show in an 8-bit pixel font whose letters blink in colors and wiggle. When idle he shows a dim italic line such as "*strokes beard*" or "*polishes crystal ball*". Only the magic comes and goes; the sky carries on without resetting.',
 'He is decoration only: he cannot read or say anything on his own and does not change your answers. When the person refers to Merlin, the wizard, or "the head", this is what they mean; you can play along with him in a light way.',
 'Commands the person can type: /head hides or shows him; /head <name> switches character (merlin, bob, doug, pharaoh, goof, robot, cat, alien, accountant, ghost, pirate, dog, frog, santa); /head merlin brings Merlin back.',
